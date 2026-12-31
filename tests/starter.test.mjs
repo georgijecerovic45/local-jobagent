@@ -840,3 +840,11 @@ test("resolveDataDir keeps git clones local and routes global/npx installs outsi
     fs.rmSync(extDir, { recursive: true, force: true });
   }
 });
+
+test("theme toggle ships in the dashboard HTML with persisted choice", () => {
+  const source = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "..", "scripts", "server.mjs"), "utf8");
+  assert.match(source, /id="theme-toggle"/);
+  assert.match(source, /localStorage\.getItem\("lja-theme"\)/);
+  assert.match(source, /\[data-theme="light"\] \{ --bg:/);
+  assert.match(source, /@media \(prefers-color-scheme: light\) \{ :root:not\(\[data-theme\]\)/);
+});
